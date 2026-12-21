@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101525">
+  <title>SKYCAST — Your Weather. Your World.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="web-overlay" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="SKYCAST home">
+        <span class="brand-mark">✳</span>
+        <span><b>SKYCAST</b><small>YOUR WEATHER. YOUR WORLD.</small></span>
+      </a>
+      <div class="side-label">MAIN MENU</div>
+      <nav class="nav">
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#hourly"><span>◷</span> Hourly forecast</a>
+        <a class="nav-link" href="#forecast"><span>▤</span> 5-day forecast</a>
+        <a class="nav-link" href="#insights"><span>⌁</span> Weather insights</a>
+      </nav>
+      <div class="side-label saved-label">SAVED CITIES <button id="addCurrentCity" class="tiny-add" title="Save current city">+</button></div>
+      <div id="savedCities" class="saved-cities"><p class="muted small">Save places you want to track.</p></div>
+      <div class="sidebar-bottom">
+        <div class="spider-card">
+          <span class="spider-symbol">✣</span>
+          <div><b>Stay weather-ready.</b><small>Know before you go.</small></div>
+        </div>
+        <button id="themeToggle" class="theme-toggle"><span>◐</span> Switch appearance</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuToggle" class="menu-toggle" aria-label="Open menu">☰</button>
+        <div><p class="eyebrow">YOUR LOCAL WEATHER HQ</p><h1>Weather overview</h1></div>
+        <form id="searchForm" class="search-box">
+          <span>⌕</span>
+          <input id="cityInput" type="search" placeholder="Search city or location..." autocomplete="off" aria-label="Search city">
+          <button type="submit" id="searchButton">Search</button>
+        </form>
+        <div class="top-actions"><span class="live-pill"><i></i> LIVE DATA</span><div class="avatar">S</div></div>
+      </header>
+
+      <div id="status" class="status" role="status" aria-live="polite">Loading weather...</div>
+
+      <section id="overview" class="hero-grid">
+        <article class="card current-card">
+          <div class="card-top"><span class="section-kicker">CURRENT CONDITIONS</span><span class="live-dot">● LIVE</span></div>
+          <div class="location-line"><span class="pin">⌖</span><div><h2 id="cityName">Finding your city...</h2><p id="countryName">Live weather report</p></div></div>
+          <div class="current-main">
+            <div class="weather-art" id="currentIcon" aria-label="Weather icon">☀</div>
+            <div><div class="temperature"><span id="temperature">--</span><sup>°C</sup></div><div id="condition" class="condition">Checking conditions</div></div>
+          </div>
+          <div class="feels-row"><span>FEELS LIKE</span><b id="feelsLike">--°</b><span class="divider-dot">•</span><span id="todayDate">--</span></div>
+          <div class="current-bottom">
+            <div><small>WIND</small><b id="wind">-- km/h</b></div>
+            <div><small>HUMIDITY</small><b id="humidity">--%</b></div>
+            <div><small>UV INDEX</small><b id="uv">--</b></div>
+          </div>
+        </article>
+
+        <article class="card temperature-card">
+          <div class="card-top"><span class="section-kicker">TEMPERATURE TREND</span><span class="mini-tag">NEXT 24 HOURS</span></div>
+          <div class="chart-heading"><strong>Hourly temperature</strong><span id="tempRange">--</span></div>
+          <canvas id="temperatureChart" height="180" aria-label="Hourly temperature chart"></canvas>
+          <div class="chart-legend"><span><i class="legend-line"></i> Temperature</span><span id="chartUpdated">Updated just now</span></div>
+          <div class="sun-row"><div><span>☀ SUNRISE</span><b id="sunrise">--:--</b></div><div><span>☾ SUNSET</span><b id="sunset">--:--</b></div><div><span>DAYLIGHT</span><b id="daylight">--</b></div></div>
+        </article>
+      </section>
+
+      <section id="hourly" class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">PLAN YOUR DAY</p><h2>Hourly forecast</h2></div><span class="section-note">The next 24 hours</span></div>
+        <div id="hourlyForecast" class="hourly-grid"></div>
+      </section>
+
+      <section id="forecast" class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">COMING UP</p><h2>5-day forecast</h2></div><span class="section-note">A look ahead</span></div>
+        <div id="dailyForecast" class="daily-list"></div>
+      </section>
+
+      <section id="insights" class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">THE DETAILS</p><h2>Weather insights</h2></div><span class="section-note">Useful conditions at a glance</span></div>
+        <div class="insight-grid">
+          <article class="card metric-card"><div class="metric-icon red">☂</div><div><span>RAIN CHANCE</span><strong id="rainChance">--%</strong><small id="rainNote">Today's probability</small></div><div class="metric-ring" id="rainRing">--</div></article>
+          <article class="card metric-card"><div class="metric-icon blue">◌</div><div><span>CLOUD COVER</span><strong id="cloudCover">--%</strong><small>Current sky coverage</small></div><div class="metric-ring blue-ring" id="cloudRing">--</div></article>
+          <article class="card metric-card"><div class="metric-icon gold">◉</div><div><span>PRESSURE</span><strong id="pressure">-- hPa</strong><small>Atmospheric pressure</small></div></article>
+          <article class="card metric-card"><div class="metric-icon cyan">⌁</div><div><span>VISIBILITY</span><strong id="visibility">-- km</strong><small>Estimated visibility</small></div></article>
+        </div>
+        <div id="weatherAlert" class="alert-card"><span class="alert-icon">✦</span><div><b>Weather watch</b><p>Weather notes will appear here when conditions need attention.</p></div></div>
+      </section>
+
+      <footer><span><b>SKYCAST</b> · Your Weather. Your World.</span><span>Powered by Open-Meteo · Built to keep you in the know.</span></footer>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
